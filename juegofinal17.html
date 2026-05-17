@@ -69,26 +69,52 @@ body.splitscreen3 .split-label { display: block; }
 .scope-dot { position: absolute; top: 50%; left: 50%; width: 4px; height: 4px; background: red; border-radius: 50%; transform: translate(-50%, -50%); }
 
 .flash-effect { position: absolute; inset: 0; background-color: #ffffff; opacity: 0; pointer-events: none; z-index: 9999; }
-.p-hud { position: absolute; bottom: 0; left: 0; right: 0; padding: 10px 16px 14px; display: flex; justify-content: space-between; align-items: flex-end; pointer-events: none; z-index: 20; }
-.hud-l { display: flex; flex-direction: column; gap: 2px; }
-.hlbl { font-size: 9px; color: #888; letter-spacing: 1.5px; text-transform: uppercase; }
-.hp-num { font-size: 22px; color: #fff; font-weight: bold; text-shadow: 0 0 8px #0f0; line-height: 1; }
-.hp-bar { width: 130px; height: 7px; background: #1a1a1a; border: 1px solid #444; margin-top: 1px; }
-.hp-fill { height: 100%; background: #0f0; transition: width .15s; }
-.arm-num { font-size: 13px; color: #5af; font-weight: bold; margin-top: 4px; }
-.arm-bar { width: 130px; height: 4px; background: #1a1a1a; border: 1px solid #444; margin-top: 1px; }
-.arm-fill { height: 100%; background: #5af; transition: width .15s; }
-.hud-r { text-align: right; }
-.wep-name { font-size: 11px; color: #fc0; letter-spacing: 2px; text-transform: uppercase; margin-bottom: 3px; }
-.ammo-big { font-size: 30px; color: #fff; font-weight: bold; line-height: 1; }
-.ammo-small { font-size: 12px; color: #888; }
-.cr-hud { position: absolute; top: 10px; right: 14px; text-align: right; pointer-events: none; z-index: 20; }
-.cr-num { font-size: 16px; color: #0f0; font-weight: bold; }
 
-.p-slots { position: absolute; bottom: 74px; right: 14px; pointer-events: none; z-index: 20; display: flex; flex-direction: column; gap: 4px; align-items: flex-end; }
-.slot { font-size: 10px; padding: 2px 7px; border: 1px solid #333; color: #666; background: rgba(0,0,0,.5); }
-.slot.on { color: #fc0; border-color: #fc0; background: rgba(50,40,0,.7); }
-.slot.empty { opacity: 0.3; }
+/* HUD inferior — paneles con backdrop-blur sutil para legibilidad */
+.p-hud { position: absolute; bottom: 0; left: 0; right: 0; padding: 12px 18px 16px; display: flex; justify-content: space-between; align-items: flex-end; pointer-events: none; z-index: 20; }
+.hud-l, .hud-r { background: linear-gradient(180deg, rgba(0,0,0,0) 0%, rgba(0,0,0,0.55) 70%); padding: 8px 12px 6px; border-radius: 2px; position: relative; }
+.hud-l { display: flex; flex-direction: column; gap: 4px; min-width: 180px; }
+.hud-l::before, .hud-r::before { content: ''; position: absolute; top: 0; height: 2px; background: linear-gradient(90deg, #0f0, transparent); width: 40%; }
+.hud-l::before { left: 0; }
+.hud-r::before { right: 0; background: linear-gradient(270deg, #fc0, transparent); }
+
+.hud-row { display: flex; align-items: center; gap: 8px; }
+.hud-icon { width: 14px; height: 14px; flex-shrink: 0; opacity: 0.95; }
+.hud-icon.hp { color: #0f0; filter: drop-shadow(0 0 3px #0f0); }
+.hud-icon.arm { color: #5af; filter: drop-shadow(0 0 3px #5af); }
+.hud-icon.cr { color: #ff0; filter: drop-shadow(0 0 3px #fc0); }
+.hud-icon.wep { color: #fc0; filter: drop-shadow(0 0 3px #fc0); }
+
+.hlbl { font-size: 9px; color: #888; letter-spacing: 1.5px; text-transform: uppercase; }
+.hp-num { font-size: 24px; color: #fff; font-weight: bold; text-shadow: 0 0 8px #0f0; line-height: 1; font-family: 'Courier New', monospace; }
+.hp-bar { width: 150px; height: 8px; background: #0a0a0a; border: 1px solid #2a2a2a; margin-top: 2px; position: relative; overflow: hidden; }
+.hp-fill { height: 100%; background: linear-gradient(90deg, #0a0, #0f0); transition: width .2s, background .2s; box-shadow: 0 0 6px currentColor; }
+/* Marcas de segmentación visual sin romper el minimalismo */
+.hp-bar::after { content: ''; position: absolute; inset: 0; background: repeating-linear-gradient(90deg, transparent 0, transparent calc(25% - 1px), rgba(0,0,0,0.55) calc(25% - 1px), rgba(0,0,0,0.55) 25%); pointer-events: none; }
+.arm-num { font-size: 14px; color: #5af; font-weight: bold; }
+.arm-bar { width: 150px; height: 5px; background: #0a0a0a; border: 1px solid #2a2a2a; position: relative; overflow: hidden; }
+.arm-fill { height: 100%; background: linear-gradient(90deg, #258, #5af); transition: width .2s; box-shadow: 0 0 4px #5af; }
+.arm-bar::after { content: ''; position: absolute; inset: 0; background: repeating-linear-gradient(90deg, transparent 0, transparent calc(50% - 1px), rgba(0,0,0,0.55) calc(50% - 1px), rgba(0,0,0,0.55) 50%); pointer-events: none; }
+
+.hud-r { text-align: right; min-width: 150px; display: flex; flex-direction: column; align-items: flex-end; gap: 2px; }
+.wep-name { font-size: 11px; color: #fc0; letter-spacing: 2px; text-transform: uppercase; display: flex; align-items: center; gap: 6px; }
+.ammo-big { font-size: 32px; color: #fff; font-weight: bold; line-height: 1; text-shadow: 0 0 8px #fc0; font-family: 'Courier New', monospace; }
+.ammo-small { font-size: 13px; color: #888; }
+/* Indicador de balas tipo "pip" debajo del número */
+.ammo-pips { display: flex; gap: 2px; margin-top: 4px; flex-wrap: wrap-reverse; justify-content: flex-end; max-width: 150px; }
+.ammo-pip { width: 4px; height: 10px; background: #fc0; box-shadow: 0 0 3px #fc0; opacity: 0.9; }
+.ammo-pip.empty { background: #2a2a2a; box-shadow: none; opacity: 0.5; }
+
+/* Créditos en esquina superior derecha — con marco */
+.cr-hud { position: absolute; top: 12px; right: 14px; text-align: right; pointer-events: none; z-index: 20; background: rgba(0,0,0,0.55); padding: 4px 10px 6px; border-left: 2px solid #fc0; }
+.cr-num { font-size: 18px; color: #ff0; font-weight: bold; text-shadow: 0 0 6px #fc0; display: flex; align-items: center; gap: 5px; justify-content: flex-end; }
+
+/* Slots laterales — más visuales con separador y animación al activar */
+.p-slots { position: absolute; bottom: 100px; right: 14px; pointer-events: none; z-index: 20; display: flex; flex-direction: column; gap: 3px; align-items: flex-end; }
+.slot { font-size: 10px; padding: 3px 8px; border: 1px solid #2a2a2a; color: #666; background: rgba(0,0,0,.55); border-radius: 2px; letter-spacing: 0.5px; transition: all .15s; position: relative; }
+.slot.on { color: #fc0; border-color: #fc0; background: rgba(60,46,0,.85); padding-left: 14px; box-shadow: 0 0 8px rgba(255,200,0,0.4); }
+.slot.on::before { content: '▶'; position: absolute; left: 4px; top: 50%; transform: translateY(-50%); font-size: 7px; color: #fc0; }
+.slot.empty { opacity: 0.25; }
 
 .reload-ind { position: absolute; bottom: 140px; right: 14px; font-size: 11px; color: #f80; display: none; animation: bl .5s infinite; pointer-events: none; z-index: 20; }
 @keyframes bl { 50% { opacity: .2; } }
@@ -153,35 +179,70 @@ body.is-mobile #mobile-controls { display: block; }
 #joy-base { position: absolute; left: 40px; bottom: 40px; width: 120px; height: 120px; background: rgba(255,255,255,0.1); border: 2px solid rgba(255,255,255,0.2); border-radius: 50%; pointer-events: none; display: none; }
 #joy-stick { position: absolute; left: 50%; top: 50%; width: 50px; height: 50px; background: rgba(255,255,255,0.5); border-radius: 50%; transform: translate(-50%, -50%); pointer-events: none; }
 
-.shop-overlay { position: absolute; inset: 0; background: rgba(0,0,0,.92); display: none; z-index: 150; align-items: center; justify-content: center; flex-direction: column; cursor: auto; }
+.shop-overlay { position: absolute; inset: 0; background: rgba(0,0,0,.92); display: none; z-index: 150; align-items: center; justify-content: center; flex-direction: column; cursor: auto; backdrop-filter: blur(4px); }
 .shop-overlay.open { display: flex; }
-.spanel { background: #0d0d0d; border: 1px solid #2a2a2a; padding: 26px; width: 660px; max-width: 96%; max-height: 90vh; overflow-y: auto; position: relative;}
-.spanel h2 { color: #fc0; font-size: 17px; letter-spacing: 3px; text-transform: uppercase; border-bottom: 1px solid #1f1f1f; padding-bottom: 10px; margin-bottom: 16px; }
-.ss h3 { color: #777; font-size: 9px; text-transform: uppercase; letter-spacing: 2px; margin-bottom: 8px; }
-.si-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(145px, 1fr)); gap: 8px; margin-bottom: 16px; }
-.si { background: #131313; border: 1px solid #252525; padding: 10px; cursor: pointer; transition: all .12s; }
-.si:hover:not(.owned):not(.poor) { border-color: #fc0; background: #1a1600; }
-.si.gp-selected { border-color: #fc0; background: #2a2200; box-shadow: 0 0 0 2px #fc0 inset; }
-.si.gp-selected.owned { box-shadow: 0 0 0 2px #0f0 inset; }
-.si.gp-selected.poor { box-shadow: 0 0 0 2px #f00 inset; }
-.si.owned { border-color: #0f0; opacity: .5; cursor: default; }
-.si.poor { opacity: .3; cursor: not-allowed; }
-.si-name { font-size: 11px; color: #fff; font-weight: bold; margin-bottom: 2px; }
-.si-stat { font-size: 9px; color: #666; line-height: 1.6; white-space: pre-line; }
-.si-price { font-size: 12px; color: #0f0; margin-top: 5px; font-weight: bold; }
+.spanel { background: #0a0a0a; border: 1px solid #2a2a2a; padding: 0; width: 720px; max-width: 96%; max-height: 92vh; overflow: hidden; position: relative; display: flex; flex-direction: column; box-shadow: 0 0 30px rgba(255,200,0,0.15), inset 0 0 60px rgba(0,0,0,0.6); }
+/* Header de la tienda — barra superior con título + créditos prominentes */
+.spanel h2 { color: #fc0; font-size: 14px; letter-spacing: 3px; text-transform: uppercase; padding: 14px 22px; margin: 0; background: linear-gradient(180deg, #1a1400 0%, #0a0a0a 100%); border-bottom: 1px solid #2a2200; display: flex; align-items: center; gap: 10px; }
+.spanel h2::before { content: ''; width: 3px; height: 18px; background: #fc0; box-shadow: 0 0 6px #fc0; }
+.shop-credits-bar { display: flex; align-items: center; justify-content: space-between; padding: 10px 22px; background: rgba(0,0,0,0.5); border-bottom: 1px solid #1a1a1a; }
+.shop-credits-label { font-size: 9px; color: #888; letter-spacing: 2px; text-transform: uppercase; }
+.shop-credits-val { font-size: 20px; color: #ff0; font-weight: bold; text-shadow: 0 0 8px #fc0; font-family: 'Courier New', monospace; display: flex; align-items: center; gap: 6px; }
+.shop-credits-val::before { content: '$'; color: #fc0; font-size: 16px; }
+.shop-body { padding: 14px 18px 18px; overflow-y: auto; flex: 1; }
+.shop-body::-webkit-scrollbar { width: 6px; }
+.shop-body::-webkit-scrollbar-track { background: #0a0a0a; }
+.shop-body::-webkit-scrollbar-thumb { background: #fc0; border-radius: 3px; }
+
+.ss { margin-bottom: 14px; }
+.ss h3 { color: #fc0; font-size: 10px; text-transform: uppercase; letter-spacing: 2.5px; margin-bottom: 10px; padding-left: 12px; position: relative; opacity: 0.85; }
+.ss h3::before { content: ''; position: absolute; left: 0; top: 50%; transform: translateY(-50%); width: 6px; height: 6px; background: #fc0; box-shadow: 0 0 4px #fc0; }
+.ss h3::after { content: ''; display: inline-block; width: 100%; height: 1px; background: linear-gradient(90deg, rgba(255,200,0,0.3) 0%, transparent 100%); margin-left: 10px; vertical-align: middle; }
+
+.si-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(160px, 1fr)); gap: 8px; margin-bottom: 6px; }
+.si { background: linear-gradient(180deg, #131313 0%, #0d0d0d 100%); border: 1px solid #252525; padding: 12px 10px 10px; cursor: pointer; transition: all .15s; position: relative; overflow: hidden; display: flex; flex-direction: column; gap: 4px; }
+.si::before { content: ''; position: absolute; top: 0; left: 0; right: 0; height: 2px; background: linear-gradient(90deg, transparent, rgba(255,200,0,0.3), transparent); opacity: 0; transition: opacity .15s; }
+.si:hover:not(.owned):not(.poor) { border-color: #fc0; background: linear-gradient(180deg, #1a1600 0%, #0d0a00 100%); transform: translateY(-1px); }
+.si:hover:not(.owned):not(.poor)::before { opacity: 1; }
+.si.gp-selected { border-color: #fc0; background: linear-gradient(180deg, #2a2200 0%, #1a1400 100%); box-shadow: 0 0 0 1px #fc0 inset, 0 0 12px rgba(255,200,0,0.3); }
+.si.gp-selected.owned { box-shadow: 0 0 0 1px #0f0 inset, 0 0 12px rgba(0,255,0,0.3); }
+.si.gp-selected.poor { box-shadow: 0 0 0 1px #f33 inset, 0 0 12px rgba(255,50,50,0.2); }
+.si.owned { border-color: #1a4a1a; background: linear-gradient(180deg, #0a1a0a 0%, #050a05 100%); cursor: default; }
+.si.owned .si-name { color: #6c6; }
+.si.poor { opacity: 0.4; cursor: not-allowed; filter: grayscale(0.5); }
+
+.si-header { display: flex; align-items: center; gap: 6px; margin-bottom: 2px; }
+.si-icon { font-size: 16px; line-height: 1; flex-shrink: 0; filter: drop-shadow(0 0 3px rgba(255,200,0,0.4)); }
+.si-name { font-size: 11px; color: #fff; font-weight: bold; letter-spacing: 0.5px; flex: 1; }
+.si-stat { font-size: 9px; color: #888; line-height: 1.5; white-space: pre-line; flex: 1; min-height: 26px; }
+.si-footer { display: flex; align-items: center; justify-content: space-between; margin-top: 4px; padding-top: 6px; border-top: 1px solid #1f1f1f; }
+.si-price { font-size: 12px; color: #ff0; font-weight: bold; font-family: 'Courier New', monospace; display: flex; align-items: center; gap: 3px; }
+.si-price::before { content: '$'; color: #fc0; font-size: 11px; }
+.si.poor .si-price { color: #f55; }
+.si.poor .si-price::before { color: #f55; }
+.si-badge { font-size: 8px; padding: 2px 6px; letter-spacing: 1px; text-transform: uppercase; font-weight: bold; }
+.si-badge.owned { color: #0f0; border: 1px solid #0a0; background: rgba(0,80,0,0.3); }
+.si-badge.poor { color: #f55; border: 1px solid #511; background: rgba(80,0,0,0.3); }
 
 .m-close-shop { display: block; position: absolute; top: 10px; right: 10px; background: #f00; color: #fff; font-weight: bold; border: 2px solid #fff; border-radius: 8px; padding: 8px 16px; z-index: 200; cursor: pointer;}
 
 /* Ajustes Específicos Tienda Única Móvil */
-body.is-mobile .shop-overlay { padding: 5px; }
-body.is-mobile .spanel { height: 100%; max-height: 100vh; width: 100%; max-width: 100%; padding: 10px; border: none; border-radius: 0; display: flex; flex-direction: column; justify-content: center; }
-body.is-mobile .si-grid { grid-template-columns: repeat(5, 1fr); gap: 4px; margin-bottom: 5px; }
-body.is-mobile .si { padding: 4px; }
-body.is-mobile .si-name { font-size: 10px; }
-body.is-mobile .si-stat { font-size: 7.5px; line-height: 1.1; }
-body.is-mobile .si-price { font-size: 9px; margin-top: 2px; }
-body.is-mobile .ss h3 { font-size: 9px; margin-bottom: 2px; }
-body.is-mobile .spanel h2 { font-size: 14px; margin-bottom: 5px; padding-bottom: 5px; }
+body.is-mobile .shop-overlay { padding: 4px; }
+body.is-mobile .spanel { height: 100%; max-height: 100vh; width: 100%; max-width: 100%; padding: 0; border: none; border-radius: 0; }
+body.is-mobile .spanel h2 { font-size: 12px; padding: 8px 12px; letter-spacing: 2px; }
+body.is-mobile .shop-credits-bar { padding: 6px 12px; }
+body.is-mobile .shop-credits-val { font-size: 16px; }
+body.is-mobile .shop-body { padding: 8px 8px 8px; }
+body.is-mobile .si-grid { grid-template-columns: repeat(5, 1fr); gap: 4px; margin-bottom: 4px; }
+body.is-mobile .si { padding: 5px 4px 4px; gap: 2px; }
+body.is-mobile .si-icon { font-size: 12px; }
+body.is-mobile .si-name { font-size: 9px; }
+body.is-mobile .si-stat { font-size: 7.5px; line-height: 1.15; min-height: 20px; }
+body.is-mobile .si-footer { padding-top: 3px; margin-top: 2px; }
+body.is-mobile .si-price { font-size: 9px; }
+body.is-mobile .si-badge { font-size: 7px; padding: 1px 3px; }
+body.is-mobile .ss { margin-bottom: 6px; }
+body.is-mobile .ss h3 { font-size: 9px; margin-bottom: 4px; }
 body.is-mobile .m-close-shop { display: block; }
 
 #settings-menu { position: fixed; inset: 0; background: rgba(0,0,0,.95); display: none; align-items: center; justify-content: center; z-index: 250; flex-direction: column; gap: 20px; cursor: auto; padding: 20px; overflow-y: auto; }
@@ -240,14 +301,39 @@ body.is-mobile .m-close-shop { display: block; }
     
     <div class="p-hud">
       <div class="hud-l">
-        <div class="hlbl">SALUD</div><div class="hp-num" id="hp1">100</div><div class="hp-bar"><div class="hp-fill" id="hpf1" style="width:100%"></div></div>
-        <div class="hlbl" style="margin-top:6px">CHALECO</div><div class="arm-num" id="arm1">—</div><div class="arm-bar"><div class="arm-fill" id="armf1" style="width:0%"></div></div>
+        <div class="hud-row">
+          <svg class="hud-icon hp" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M12 21s-7-4.5-7-10a4 4 0 0 1 7-2.6A4 4 0 0 1 19 11c0 5.5-7 10-7 10z"/></svg>
+          <div style="display:flex;flex-direction:column;">
+            <div class="hlbl">SALUD</div>
+            <div class="hp-num" id="hp1">100</div>
+          </div>
+        </div>
+        <div class="hp-bar"><div class="hp-fill" id="hpf1" style="width:100%"></div></div>
+        <div class="hud-row" style="margin-top:4px">
+          <svg class="hud-icon arm" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M12 3l8 3v6c0 5-3.5 8.5-8 9-4.5-.5-8-4-8-9V6l8-3z"/></svg>
+          <div style="display:flex;flex-direction:column;">
+            <div class="hlbl">CHALECO</div>
+            <div class="arm-num" id="arm1">—</div>
+          </div>
+        </div>
+        <div class="arm-bar"><div class="arm-fill" id="armf1" style="width:0%"></div></div>
       </div>
-      <div class="hud-r"><div class="wep-name" id="wname1">CUCHILLO</div><div class="ammo-big" id="ammo1">∞</div><div class="ammo-small" id="ammosm1"></div></div>
+      <div class="hud-r">
+        <div class="wep-name">
+          <svg class="hud-icon wep" viewBox="0 0 24 24" fill="currentColor"><path d="M3 12h12l3-3 3 1-1 3-2 1h-3l-3 3v2H6v-2H3z"/></svg>
+          <span id="wname1">CUCHILLO</span>
+        </div>
+        <div class="ammo-big" id="ammo1">∞</div>
+        <div class="ammo-small" id="ammosm1"></div>
+        <div class="ammo-pips" id="pips1"></div>
+      </div>
     </div>
     
-    <div class="cr-hud"><div class="hlbl">CRÉDITOS</div><div class="cr-num" id="cr1">1000</div></div>
-    <div class="p-slots" id="pslots1"><div class="slot on" id="sl1a">1 · CUCHILLO</div><div class="slot" id="sl1b">2 · —</div><div class="slot" id="sl1c">3 · —</div><div class="slot" id="sl1d">4 · FLASH</div><div class="slot" id="sl1e">5 · HUMO</div><div class="slot" id="sl1f">6 · MINA</div><div class="slot" id="sl1g">7 · CUCHI.ARR.</div><div class="slot" id="sl1h">8 · GAS</div><div class="slot" id="sl1i">9 · TRAMPA</div></div>
+    <div class="cr-hud">
+      <div class="hlbl">CRÉDITOS</div>
+      <div class="cr-num"><svg class="hud-icon cr" viewBox="0 0 24 24" fill="currentColor"><circle cx="12" cy="12" r="9" fill="none" stroke="currentColor" stroke-width="2"/><text x="12" y="16" text-anchor="middle" font-size="11" font-weight="bold" font-family="Courier New" fill="currentColor">$</text></svg><span id="cr1">1000</span></div>
+    </div>
+    <div class="p-slots" id="pslots1"><div class="slot on" id="sl1a">🔪 1 · CUCHILLO</div><div class="slot" id="sl1b">🔫 2 · —</div><div class="slot" id="sl1c">💥 3 · —</div><div class="slot" id="sl1d">⚡ 4 · FLASH</div><div class="slot" id="sl1e">💨 5 · HUMO</div><div class="slot" id="sl1f">🧨 6 · MINA</div><div class="slot" id="sl1g">🗡 7 · CUCHI.ARR.</div><div class="slot" id="sl1h">☣ 8 · GAS</div><div class="slot" id="sl1i">🪤 9 · TRAMPA</div></div>
     <div class="reload-ind" id="ri1">RECARGANDO...</div><div class="killfeed" id="kf1"></div><div class="interact-prompt" id="int1"></div><div class="hit-ind" id="hi1">✖</div><div class="dmg-vig" id="dv1"></div>
     <div class="round-banner"><div class="rb-main" id="rbm1"></div><div class="rb-sub" id="rbs1"></div><div class="rb-hint" id="rbh1"></div></div>
     <div class="round-tracker"><div class="rt-round" id="rtr1">RONDA 1</div><div class="rt-kills" id="rtk1"></div></div><div class="gp-ind" id="gpi1"></div>
@@ -255,9 +341,15 @@ body.is-mobile .m-close-shop { display: block; }
     <div class="shop-overlay" id="shop1">
       <div class="spanel">
         <button id="close-shop-m1" class="m-close-shop">CERRAR ❌</button>
-        <h2 id="stitle1">🛒 Armería — Cerrar(B/🛒)</h2><div class="shop-cr" id="scr1"></div>
-        <div class="ss"><h3>⚔ Armas</h3><div class="si-grid" id="sw1"></div></div>
-        <div class="ss"><h3>🛡 Equipamiento y Consumibles</h3><div class="si-grid" id="sa1"></div></div>
+        <h2 id="stitle1">ARMERÍA — Cerrar (B / 🛒)</h2>
+        <div class="shop-credits-bar">
+          <span class="shop-credits-label">CRÉDITOS DISPONIBLES</span>
+          <span class="shop-credits-val" id="scr1">0</span>
+        </div>
+        <div class="shop-body">
+          <div class="ss"><h3>ARMAS</h3><div class="si-grid" id="sw1"></div></div>
+          <div class="ss"><h3>EQUIPAMIENTO &amp; CONSUMIBLES</h3><div class="si-grid" id="sa1"></div></div>
+        </div>
       </div>
     </div>
   </div>
@@ -275,15 +367,31 @@ body.is-mobile .m-close-shop { display: block; }
     <div class="energy-ind" id="nrg2">ENERGÍA: 2.0x SPRINT</div>
     <div class="radar" id="radar2"><div class="radar-fow" id="rfow2"></div><div class="radar-self"></div><div id="rblips2"></div></div>
     <div class="p-hud">
-      <div class="hud-l"><div class="hlbl">SALUD</div><div class="hp-num" id="hp2">100</div><div class="hp-bar"><div class="hp-fill" id="hpf2" style="width:100%"></div></div><div class="hlbl" style="margin-top:6px">CHALECO</div><div class="arm-num" id="arm2">—</div><div class="arm-bar"><div class="arm-fill" id="armf2" style="width:0%"></div></div></div>
-      <div class="hud-r"><div class="wep-name" id="wname2">CUCHILLO</div><div class="ammo-big" id="ammo2">∞</div><div class="ammo-small" id="ammosm2"></div></div>
+      <div class="hud-l">
+        <div class="hud-row">
+          <svg class="hud-icon hp" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M12 21s-7-4.5-7-10a4 4 0 0 1 7-2.6A4 4 0 0 1 19 11c0 5.5-7 10-7 10z"/></svg>
+          <div style="display:flex;flex-direction:column;"><div class="hlbl">SALUD</div><div class="hp-num" id="hp2">100</div></div>
+        </div>
+        <div class="hp-bar"><div class="hp-fill" id="hpf2" style="width:100%"></div></div>
+        <div class="hud-row" style="margin-top:4px">
+          <svg class="hud-icon arm" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M12 3l8 3v6c0 5-3.5 8.5-8 9-4.5-.5-8-4-8-9V6l8-3z"/></svg>
+          <div style="display:flex;flex-direction:column;"><div class="hlbl">CHALECO</div><div class="arm-num" id="arm2">—</div></div>
+        </div>
+        <div class="arm-bar"><div class="arm-fill" id="armf2" style="width:0%"></div></div>
+      </div>
+      <div class="hud-r">
+        <div class="wep-name"><svg class="hud-icon wep" viewBox="0 0 24 24" fill="currentColor"><path d="M3 12h12l3-3 3 1-1 3-2 1h-3l-3 3v2H6v-2H3z"/></svg><span id="wname2">CUCHILLO</span></div>
+        <div class="ammo-big" id="ammo2">∞</div>
+        <div class="ammo-small" id="ammosm2"></div>
+        <div class="ammo-pips" id="pips2"></div>
+      </div>
     </div>
-    <div class="cr-hud"><div class="hlbl">CRÉDITOS</div><div class="cr-num" id="cr2">1000</div></div>
-    <div class="p-slots"><div class="slot on" id="sl2a">1 · CUCHILLO</div><div class="slot" id="sl2b">2 · —</div><div class="slot" id="sl2c">3 · —</div><div class="slot" id="sl2d">4 · FLASH</div><div class="slot" id="sl2e">5 · HUMO</div><div class="slot" id="sl2f">6 · MINA</div><div class="slot" id="sl2g">7 · CUCHI.ARR.</div><div class="slot" id="sl2h">8 · GAS</div><div class="slot" id="sl2i">9 · TRAMPA</div></div>
+    <div class="cr-hud"><div class="hlbl">CRÉDITOS</div><div class="cr-num"><svg class="hud-icon cr" viewBox="0 0 24 24" fill="currentColor"><circle cx="12" cy="12" r="9" fill="none" stroke="currentColor" stroke-width="2"/><text x="12" y="16" text-anchor="middle" font-size="11" font-weight="bold" font-family="Courier New" fill="currentColor">$</text></svg><span id="cr2">1000</span></div></div>
+    <div class="p-slots"><div class="slot on" id="sl2a">🔪 1 · CUCHILLO</div><div class="slot" id="sl2b">🔫 2 · —</div><div class="slot" id="sl2c">💥 3 · —</div><div class="slot" id="sl2d">⚡ 4 · FLASH</div><div class="slot" id="sl2e">💨 5 · HUMO</div><div class="slot" id="sl2f">🧨 6 · MINA</div><div class="slot" id="sl2g">🗡 7 · CUCHI.ARR.</div><div class="slot" id="sl2h">☣ 8 · GAS</div><div class="slot" id="sl2i">🪤 9 · TRAMPA</div></div>
     <div class="reload-ind" id="ri2">RECARGANDO...</div><div class="killfeed" id="kf2"></div><div class="interact-prompt" id="int2"></div><div class="hit-ind" id="hi2">✖</div><div class="dmg-vig" id="dv2"></div>
     <div class="round-banner"><div class="rb-main" id="rbm2"></div><div class="rb-sub" id="rbs2"></div><div class="rb-hint" id="rbh2"></div></div>
     <div class="round-tracker"><div class="rt-round" id="rtr2">RONDA 1</div><div class="rt-kills" id="rtk2"></div></div><div class="gp-ind connected" id="gpi2">🎮 Sin mando</div>
-    <div class="shop-overlay" id="shop2"><div class="spanel"><h2 id="stitle2">🛒 Armería J2 — D-Pad/LS mover · A comprar · B/Y cerrar</h2><div class="shop-cr" id="scr2"></div><div class="ss"><h3>⚔ Armas</h3><div class="si-grid" id="sw2"></div></div><div class="ss"><h3>🛡 Equipamiento y Consumibles</h3><div class="si-grid" id="sa2"></div></div></div></div>
+    <div class="shop-overlay" id="shop2"><div class="spanel"><h2 id="stitle2">ARMERÍA J2 — D-Pad / LS · A comprar · B/Y cerrar</h2><div class="shop-credits-bar"><span class="shop-credits-label">CRÉDITOS DISPONIBLES</span><span class="shop-credits-val" id="scr2">0</span></div><div class="shop-body"><div class="ss"><h3>ARMAS</h3><div class="si-grid" id="sw2"></div></div><div class="ss"><h3>EQUIPAMIENTO &amp; CONSUMIBLES</h3><div class="si-grid" id="sa2"></div></div></div></div></div>
   </div>
  
   <div id="split-divider-a"></div>
@@ -299,15 +407,31 @@ body.is-mobile .m-close-shop { display: block; }
     <div class="energy-ind" id="nrg3">ENERGÍA: 2.0x SPRINT</div>
     <div class="radar" id="radar3"><div class="radar-fow" id="rfow3"></div><div class="radar-self"></div><div id="rblips3"></div></div>
     <div class="p-hud">
-      <div class="hud-l"><div class="hlbl">SALUD</div><div class="hp-num" id="hp3">100</div><div class="hp-bar"><div class="hp-fill" id="hpf3" style="width:100%"></div></div><div class="hlbl" style="margin-top:6px">CHALECO</div><div class="arm-num" id="arm3">—</div><div class="arm-bar"><div class="arm-fill" id="armf3" style="width:0%"></div></div></div>
-      <div class="hud-r"><div class="wep-name" id="wname3">CUCHILLO</div><div class="ammo-big" id="ammo3">∞</div><div class="ammo-small" id="ammosm3"></div></div>
+      <div class="hud-l">
+        <div class="hud-row">
+          <svg class="hud-icon hp" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M12 21s-7-4.5-7-10a4 4 0 0 1 7-2.6A4 4 0 0 1 19 11c0 5.5-7 10-7 10z"/></svg>
+          <div style="display:flex;flex-direction:column;"><div class="hlbl">SALUD</div><div class="hp-num" id="hp3">100</div></div>
+        </div>
+        <div class="hp-bar"><div class="hp-fill" id="hpf3" style="width:100%"></div></div>
+        <div class="hud-row" style="margin-top:4px">
+          <svg class="hud-icon arm" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M12 3l8 3v6c0 5-3.5 8.5-8 9-4.5-.5-8-4-8-9V6l8-3z"/></svg>
+          <div style="display:flex;flex-direction:column;"><div class="hlbl">CHALECO</div><div class="arm-num" id="arm3">—</div></div>
+        </div>
+        <div class="arm-bar"><div class="arm-fill" id="armf3" style="width:0%"></div></div>
+      </div>
+      <div class="hud-r">
+        <div class="wep-name"><svg class="hud-icon wep" viewBox="0 0 24 24" fill="currentColor"><path d="M3 12h12l3-3 3 1-1 3-2 1h-3l-3 3v2H6v-2H3z"/></svg><span id="wname3">CUCHILLO</span></div>
+        <div class="ammo-big" id="ammo3">∞</div>
+        <div class="ammo-small" id="ammosm3"></div>
+        <div class="ammo-pips" id="pips3"></div>
+      </div>
     </div>
-    <div class="cr-hud"><div class="hlbl">CRÉDITOS</div><div class="cr-num" id="cr3">1000</div></div>
-    <div class="p-slots"><div class="slot on" id="sl3a">1 · CUCHILLO</div><div class="slot" id="sl3b">2 · —</div><div class="slot" id="sl3c">3 · —</div><div class="slot" id="sl3d">4 · FLASH</div><div class="slot" id="sl3e">5 · HUMO</div><div class="slot" id="sl3f">6 · MINA</div><div class="slot" id="sl3g">7 · CUCHI.ARR.</div><div class="slot" id="sl3h">8 · GAS</div><div class="slot" id="sl3i">9 · TRAMPA</div></div>
+    <div class="cr-hud"><div class="hlbl">CRÉDITOS</div><div class="cr-num"><svg class="hud-icon cr" viewBox="0 0 24 24" fill="currentColor"><circle cx="12" cy="12" r="9" fill="none" stroke="currentColor" stroke-width="2"/><text x="12" y="16" text-anchor="middle" font-size="11" font-weight="bold" font-family="Courier New" fill="currentColor">$</text></svg><span id="cr3">1000</span></div></div>
+    <div class="p-slots"><div class="slot on" id="sl3a">🔪 1 · CUCHILLO</div><div class="slot" id="sl3b">🔫 2 · —</div><div class="slot" id="sl3c">💥 3 · —</div><div class="slot" id="sl3d">⚡ 4 · FLASH</div><div class="slot" id="sl3e">💨 5 · HUMO</div><div class="slot" id="sl3f">🧨 6 · MINA</div><div class="slot" id="sl3g">🗡 7 · CUCHI.ARR.</div><div class="slot" id="sl3h">☣ 8 · GAS</div><div class="slot" id="sl3i">9 · TRAMPA</div></div>
     <div class="reload-ind" id="ri3">RECARGANDO...</div><div class="killfeed" id="kf3"></div><div class="interact-prompt" id="int3"></div><div class="hit-ind" id="hi3">✖</div><div class="dmg-vig" id="dv3"></div>
     <div class="round-banner"><div class="rb-main" id="rbm3"></div><div class="rb-sub" id="rbs3"></div><div class="rb-hint" id="rbh3"></div></div>
     <div class="round-tracker"><div class="rt-round" id="rtr3">RONDA 1</div><div class="rt-kills" id="rtk3"></div></div>
-    <div class="shop-overlay" id="shop3"><div class="spanel"><h2 id="stitle3">🛒 Armería J3 — Flechas mover · Enter comprar · ; cerrar</h2><div class="shop-cr" id="scr3"></div><div class="ss"><h3>⚔ Armas</h3><div class="si-grid" id="sw3"></div></div><div class="ss"><h3>🛡 Equipamiento y Consumibles</h3><div class="si-grid" id="sa3"></div></div></div></div>
+    <div class="shop-overlay" id="shop3"><div class="spanel"><h2 id="stitle3">ARMERÍA J3 — Flechas · Enter comprar · ; cerrar</h2><div class="shop-credits-bar"><span class="shop-credits-label">CRÉDITOS DISPONIBLES</span><span class="shop-credits-val" id="scr3">0</span></div><div class="shop-body"><div class="ss"><h3>ARMAS</h3><div class="si-grid" id="sw3"></div></div><div class="ss"><h3>EQUIPAMIENTO &amp; CONSUMIBLES</h3><div class="si-grid" id="sa3"></div></div></div></div></div>
   </div>
  
   <div id="split-divider-b"></div>
@@ -752,7 +876,9 @@ function spawnDecal(pos, normal, hitObject) {
 function spawnThrowable(pos, quat, type, owner) {
     const mesh = new THREE.Mesh(new THREE.SphereGeometry(0.1, 8, 8), new THREE.MeshStandardMaterial({color: type === 'flashbang' ? 0xffffff : 0x555555})); mesh.position.copy(pos); scene.add(mesh);
     const forward = new THREE.Vector3(0, 0, -1).applyQuaternion(quat); const vx = forward.x * 15; const vy = forward.y * 15 + 3; const vz = forward.z * 15;
-    activeThrowables.push({ mesh: mesh, type: type, vx: vx, vy: vy, vz: vz, timer: 2.0, owner: owner });
+    // grounded=false: el fusible (timer) no avanza hasta tocar el suelo.
+    // Al tocar el suelo se fija timer=1s y empieza la cuenta atrás.
+    activeThrowables.push({ mesh: mesh, type: type, vx: vx, vy: vy, vz: vz, timer: 1.0, owner: owner, grounded: false });
 }
  
 // --- COHETES (Bazooka) ---
@@ -919,23 +1045,31 @@ function spawnGasGrenade(pos, quat, owner) {
     activeGasGrenades.push({
         mesh,
         vx: forward.x * 14, vy: forward.y * 14 + 3, vz: forward.z * 14,
-        timer: 1.6, owner
+        timer: 1.0, owner, grounded: false
     });
 }
  
 function updateGasGrenades(dt) {
     for (let i = activeGasGrenades.length - 1; i >= 0; i--) {
         const g = activeGasGrenades[i];
-        g.timer -= dt;
         g.mesh.position.x += g.vx * dt;
         g.mesh.position.y += g.vy * dt;
         g.mesh.position.z += g.vz * dt;
         g.vy -= 15.0 * dt;
         const fy = getFloorY(g.mesh.position.x, g.mesh.position.y, g.mesh.position.z);
         if (g.mesh.position.y <= fy + 0.1) {
-            g.mesh.position.y = fy + 0.1; g.vy *= -0.4; g.vx *= 0.55; g.vz *= 0.55;
+            g.mesh.position.y = fy + 0.1;
+            // Primer contacto: arma el fusible a 1.0s
+            if (!g.grounded) { g.grounded = true; g.timer = 1.0; }
+            // Rebote y fricción muy reducidos
+            g.vy *= -0.18; g.vx *= 0.25; g.vz *= 0.25;
+            if (Math.abs(g.vx) < 0.15 && Math.abs(g.vz) < 0.15 && Math.abs(g.vy) < 0.5) {
+                g.vx = 0; g.vz = 0; g.vy = 0;
+            }
         }
-        if (g.timer <= 0) {
+        // El fusible sólo decrementa una vez tocado el suelo
+        if (g.grounded) g.timer -= dt;
+        if (g.grounded && g.timer <= 0) {
             // Detona: crea nube tóxica de 15s
             activeGasClouds.push({
                 x: g.mesh.position.x, y: g.mesh.position.y, z: g.mesh.position.z,
@@ -1098,6 +1232,44 @@ function updateRockets(dt) {
     }
 }
 
+// Material de estela para cuchillos arrojadizos (sprite suave azul-acerado).
+const knifeTrailMat = new THREE.SpriteMaterial({
+    map: createSoftTex('rgba(180, 220, 255, 1)'),
+    transparent: true, depthWrite: false, blending: THREE.AdditiveBlending
+});
+let knifeTrailParticles = [];
+function spawnKnifeTrailParticle(pos) {
+    // Cap para que no se acumulen demasiados sprites simultáneos.
+    if (knifeTrailParticles.length > (isMobile ? 40 : 90)) {
+        const old = knifeTrailParticles.shift();
+        if (old && old.mesh) scene.remove(old.mesh);
+    }
+    const m = knifeTrailMat.clone();
+    const sp = new THREE.Sprite(m);
+    sp.position.copy(pos);
+    const startScale = 0.18;
+    sp.scale.set(startScale, startScale, startScale);
+    scene.add(sp);
+    knifeTrailParticles.push({ mesh: sp, life: 0.35, maxLife: 0.35, scale: startScale });
+}
+function updateKnifeTrails(dt) {
+    for (let i = knifeTrailParticles.length - 1; i >= 0; i--) {
+        const t = knifeTrailParticles[i];
+        t.life -= dt;
+        if (t.life <= 0) {
+            scene.remove(t.mesh);
+            if (t.mesh.material) t.mesh.material.dispose();
+            knifeTrailParticles.splice(i, 1);
+        } else {
+            const k = t.life / t.maxLife;
+            t.mesh.material.opacity = k * 0.85;
+            // El sprite crece ligeramente y se desvanece — dispersión visual de la estela.
+            const s = t.scale * (1 + (1 - k) * 0.6);
+            t.mesh.scale.set(s, s, s);
+        }
+    }
+}
+
 function spawnThrownKnife(pos, dir, owner) {
     // Cuchillo arrojadizo: 1 disparo letal contra cualquier objetivo (jugadores y bots).
     const geo = new THREE.BoxGeometry(0.025, 0.01, 0.32);
@@ -1129,6 +1301,21 @@ function updateThrownKnives(dt) {
         const flightDir = new THREE.Vector3(k.vx, k.vy, k.vz).normalize();
         const lookTarget = k.mesh.position.clone().add(flightDir);
         k.mesh.lookAt(lookTarget);
+        // Estela: emitimos sprites a lo largo del segmento recorrido este frame.
+        // Acumulamos distancia y emitimos cada ~0.15m para que la estela sea continua
+        // independientemente del framerate.
+        const segDist = prevPos.distanceTo(k.mesh.position);
+        k._trailAccum = (k._trailAccum || 0) + segDist;
+        const STEP = 0.15;
+        while (k._trailAccum >= STEP && segDist > 0) {
+            k._trailAccum -= STEP;
+            // Posición intermedia interpolada
+            const tFrac = (segDist - k._trailAccum) / segDist;
+            const px = prevPos.x + (k.mesh.position.x - prevPos.x) * tFrac;
+            const py = prevPos.y + (k.mesh.position.y - prevPos.y) * tFrac;
+            const pz = prevPos.z + (k.mesh.position.z - prevPos.z) * tFrac;
+            spawnKnifeTrailParticle(new THREE.Vector3(px, py, pz));
+        }
         // Comprobación de colisión por raycast desde prev a actual
         const seg = new THREE.Vector3().subVectors(k.mesh.position, prevPos);
         const segLen = seg.length();
@@ -1235,10 +1422,32 @@ function updateVFX(dt) {
       }
   }
   for (let i = activeThrowables.length - 1; i >= 0; i--) {
-      let t = activeThrowables[i]; t.timer -= dt; t.mesh.position.x += t.vx * dt; t.mesh.position.y += t.vy * dt; t.mesh.position.z += t.vz * dt; t.vy -= 15.0 * dt; 
+      let t = activeThrowables[i];
+      // Integración física: posición + gravedad
+      t.mesh.position.x += t.vx * dt;
+      t.mesh.position.y += t.vy * dt;
+      t.mesh.position.z += t.vz * dt;
+      t.vy -= 15.0 * dt;
       const fy = getFloorY(t.mesh.position.x, t.mesh.position.y, t.mesh.position.z);
-      if (t.mesh.position.y <= fy + 0.1) { t.mesh.position.y = fy + 0.1; t.vy *= -0.5; t.vx *= 0.6; t.vx *= 0.6; }
-      if (t.timer <= 0) {
+      if (t.mesh.position.y <= fy + 0.1) {
+          t.mesh.position.y = fy + 0.1;
+          // Primer contacto con el suelo: arma el fusible a 1.0s exactos
+          if (!t.grounded) {
+              t.grounded = true;
+              t.timer = 1.0;
+          }
+          // Rebote y fricción muy reducidos para que apenas rueden
+          t.vy *= -0.18;
+          t.vx *= 0.25;
+          t.vz *= 0.25;
+          // Si la velocidad horizontal es ya despreciable, anclar para que no derive
+          if (Math.abs(t.vx) < 0.15 && Math.abs(t.vz) < 0.15 && Math.abs(t.vy) < 0.5) {
+              t.vx = 0; t.vz = 0; t.vy = 0;
+          }
+      }
+      // El fusible sólo avanza cuando ya tocó suelo
+      if (t.grounded) t.timer -= dt;
+      if (t.grounded && t.timer <= 0) {
           if (t.type === 'flashbang') detonateFlashbang(t.mesh.position); else if (t.type === 'smoke') { activeSmokes.push({ x: t.mesh.position.x, y: t.mesh.position.y, z: t.mesh.position.z, timer: 10.0 }); playGunSound('smoke'); }
           scene.remove(t.mesh); activeThrowables.splice(i, 1);
       }
@@ -1944,8 +2153,16 @@ function buyShopCursor(p) {
     buyItem(p, item);
 }
  
+// Iconos por item en la tienda — emoji ligero, mantiene coherencia con HUD
+const SHOP_ICONS = {
+    pistol: '🔫', smg: '🔫', shotgun: '🔫', rifle: '🔫', sniper: '🎯', bazooka: '🚀',
+    armor50: '🛡', armor100: '🛡',
+    flashbang: '⚡', smoke: '💨', gas: '☣', beartrap: '🪤', mine: '🧨',
+    tknife: '🗡', hypervision: '👁', energy: '⚡', kangaroo: '🦘'
+};
+
 function buildShop(p) {
-  const n = p.idx + 1; document.getElementById('scr' + n).textContent = 'Créditos: ' + p.credits;
+  const n = p.idx + 1; document.getElementById('scr' + n).textContent = p.credits;
   ['sw', 'sa'].forEach(id => document.getElementById(id + n).innerHTML = '');
   SHOP_DATA.forEach((item, i) => {
     const div = document.createElement('div'); div.className = 'si'; div.setAttribute('data-idx', i);
@@ -1957,7 +2174,14 @@ function buildShop(p) {
     else if (item.type === 'hypervision') owned = (p.hyperVision || 0) > 0;
     const poor = p.credits < item.price;
     if (owned) { div.classList.add('owned'); } else if (poor) { div.classList.add('poor'); }
-    div.innerHTML = `<div class="si-name">${item.name}</div><div class="si-stat">${item.stats}</div><div class="si-price">💰 ${item.price}cr${owned ? ' ✓' : ''}</div>`;
+    const icon = SHOP_ICONS[item.id] || '•';
+    let badge = '';
+    if (owned) badge = '<span class="si-badge owned">✓ TIENES</span>';
+    else if (poor) badge = '<span class="si-badge poor">FALTAN</span>';
+    div.innerHTML = `
+        <div class="si-header"><span class="si-icon">${icon}</span><span class="si-name">${item.name}</span></div>
+        <div class="si-stat">${item.stats}</div>
+        <div class="si-footer"><span class="si-price">${item.price}</span>${badge}</div>`;
     
     const handleBuy = (e) => { e.preventDefault(); if (!owned && !poor && p.idx === 0) buyItem(p, item); };
     div.addEventListener('click', handleBuy);
@@ -2157,6 +2381,25 @@ let keys = {}, mouseDown = false;
 let _spaceTapTimes = []; // timestamps ms de las pulsaciones recientes de Espacio
 const _SPACE_DOUBLE_WINDOW_MS = 600;
  
+// Bloqueo de combinaciones del navegador que cerrarían/saldrían del juego
+// (Ctrl+W cierra la pestaña, Ctrl+Q sale, Ctrl+R recarga, Ctrl+Shift+W cierra ventana, etc.)
+// Lo hacemos en captura para adelantarnos al navegador siempre que sea posible.
+window.addEventListener('keydown', (e) => {
+    // Sólo bloqueamos cuando hay juego activo o el puntero está bloqueado, para no estorbar
+    // mientras se navega por menús, devtools, etc.
+    if (!gameActive && !locked) return;
+    const ctrl = e.ctrlKey || e.metaKey;
+    if (!ctrl) return;
+    // Códigos a bloquear: W (cerrar pestaña), Q (salir en algunos navegadores), N (nueva ventana),
+    // T (nueva pestaña; algunos lo permiten, otros no), R (recargar), Shift+W (cerrar ventana)
+    const blocked = ['KeyW', 'KeyQ', 'KeyN', 'KeyR'];
+    if (blocked.includes(e.code)) {
+        e.preventDefault();
+        e.stopPropagation();
+        return false;
+    }
+}, true);
+
 document.addEventListener('keydown', e => {
   // Detector global de la secuencia "Espacio×2 + P" — funciona incluso en 3-split
   // (para poder volver al modo single con la misma combinación).
@@ -2479,13 +2722,22 @@ function activePlayers() {
 function updateHUD(p) {
   const n = p.idx + 1; 
   document.getElementById('hp' + n).textContent = Math.max(0, Math.round(p.hp)); 
-  const hf = document.getElementById('hpf' + n); hf.style.width = Math.max(0, p.hp / p.maxHp * 100) + '%'; hf.style.background = p.hp > 50 ? '#0f0' : p.hp > 25 ? '#f80' : '#f00';
-  document.getElementById('arm' + n).textContent = p.maxArmor ? `${Math.round(p.armor)}/${p.maxArmor}` : '—'; document.getElementById('armf' + n).style.width = (p.maxArmor ? Math.max(0, p.armor / p.maxArmor * 100) : 0) + '%'; 
+  const hf = document.getElementById('hpf' + n); 
+  hf.style.width = Math.max(0, p.hp / p.maxHp * 100) + '%'; 
+  // Gradiente de color según vida (verde -> ámbar -> rojo)
+  if (p.hp > 50)      { hf.style.background = 'linear-gradient(90deg, #0a0, #0f0)'; hf.style.color = '#0f0'; }
+  else if (p.hp > 25) { hf.style.background = 'linear-gradient(90deg, #a50, #fa0)'; hf.style.color = '#fa0'; }
+  else                { hf.style.background = 'linear-gradient(90deg, #800, #f22)'; hf.style.color = '#f22'; }
+  document.getElementById('arm' + n).textContent = p.maxArmor ? `${Math.round(p.armor)}/${p.maxArmor}` : '—'; 
+  document.getElementById('armf' + n).style.width = (p.maxArmor ? Math.max(0, p.armor / p.maxArmor * 100) : 0) + '%'; 
   document.getElementById('cr' + n).textContent = p.credits;
   const w = curW(p); document.getElementById('wname' + n).textContent = w ? w.name : '—'; 
-  let ammoDisp = '∞'; let ammoSm = '';
+  let ammoDisp = '∞'; let ammoSm = ''; let pipsCur = 0, pipsMax = 0;
   if (w) {
-      if (w.type === 'ranged' || w.type === 'rocket') { ammoDisp = p.ammo[w.ammoKey]; ammoSm = '/ ' + MAX_AMMO[w.ammoKey]; }
+      if (w.type === 'ranged' || w.type === 'rocket') { 
+          ammoDisp = p.ammo[w.ammoKey]; ammoSm = '/ ' + MAX_AMMO[w.ammoKey]; 
+          pipsCur = p.ammo[w.ammoKey]; pipsMax = MAX_AMMO[w.ammoKey];
+      }
       else if (w.type === 'throwable') { ammoDisp = p.throwables[w.id]; }
       else if (w.type === 'mine') { ammoDisp = p.throwables.mine; }
       else if (w.type === 'beartrap') { ammoDisp = p.throwables.beartrap || 0; }
@@ -2493,11 +2745,33 @@ function updateHUD(p) {
   }
   document.getElementById('ammo' + n).textContent = ammoDisp;
   document.getElementById('ammosm' + n).textContent = ammoSm;
+  // Pips de munición — sólo armas con cargador (rango/cohete)
+  const pipsEl = document.getElementById('pips' + n);
+  if (pipsEl) {
+      // Limita el render a un máximo razonable para que no se desborde el HUD
+      const cap = Math.min(pipsMax, 30);
+      if (pipsMax !== p._lastPipsMax || cap !== p._lastPipsCap) {
+          let html = '';
+          for (let i = 0; i < cap; i++) html += '<div class="ammo-pip"></div>';
+          pipsEl.innerHTML = html;
+          p._lastPipsMax = pipsMax; p._lastPipsCap = cap;
+      }
+      // Sólo refrescar el estado de cada pip si cambia
+      if (pipsCur !== p._lastPipsCur || cap !== p._lastPipsCapApplied) {
+          const ratio = pipsMax > 0 ? (pipsCur / pipsMax) : 0;
+          const filled = Math.round(ratio * cap);
+          const children = pipsEl.children;
+          for (let i = 0; i < children.length; i++) {
+              children[i].className = 'ammo-pip' + (i < filled ? '' : ' empty');
+          }
+          p._lastPipsCur = pipsCur; p._lastPipsCapApplied = cap;
+      }
+  }
   
   if(!isMobile) {
       const a = document.getElementById('sl' + n + 'a'); a.className = 'slot' + (p.slot === 0 ? ' on' : '');
-      const b = document.getElementById('sl' + n + 'b'); b.className = 'slot' + (p.slot === 1 ? ' on' : '') + (p.weapons[1] ? '' : ' empty'); b.textContent = '2 · ' + (p.weapons[1] ? WDATA[p.weapons[1]].name : '—');
-      const c = document.getElementById('sl' + n + 'c'); c.className = 'slot' + (p.slot === 2 ? ' on' : '') + (p.weapons[2] ? '' : ' empty'); c.textContent = '3 · ' + (p.weapons[2] ? WDATA[p.weapons[2]].name : '—');
+      const b = document.getElementById('sl' + n + 'b'); b.className = 'slot' + (p.slot === 1 ? ' on' : '') + (p.weapons[1] ? '' : ' empty'); b.textContent = '🔫 2 · ' + (p.weapons[1] ? WDATA[p.weapons[1]].name : '—');
+      const c = document.getElementById('sl' + n + 'c'); c.className = 'slot' + (p.slot === 2 ? ' on' : '') + (p.weapons[2] ? '' : ' empty'); c.textContent = '💥 3 · ' + (p.weapons[2] ? WDATA[p.weapons[2]].name : '—');
       const d = document.getElementById('sl' + n + 'd'); d.className = 'slot' + (p.slot === 3 ? ' on' : '') + (p.throwables.flashbang > 0 ? '' : ' empty');
       const e = document.getElementById('sl' + n + 'e'); e.className = 'slot' + (p.slot === 4 ? ' on' : '') + (p.throwables.smoke > 0 ? '' : ' empty');
       const f = document.getElementById('sl' + n + 'f'); if (f) f.className = 'slot' + (p.slot === 5 ? ' on' : '') + (p.throwables.mine > 0 ? '' : ' empty');
@@ -2759,6 +3033,7 @@ function loop(ts) {
     updateGasGrenades(dt);
     updateGasClouds(dt);
     updateThrownKnives(dt);
+    updateKnifeTrails(dt);
     updateChests(dt);
     // Decremento de Hipervisión por jugador (2 minutos máx).
     activePlayers().forEach(p => {
